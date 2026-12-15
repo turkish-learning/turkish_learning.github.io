@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d14">
+  <title>STS Vocabulary — тренажёр турецкого языка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="home">
+        <span class="brand-mark">STS</span>
+        <span><strong>STS Vocabulary</strong><small>УЧИ КАЖДЫЙ ДЕНЬ</small></span>
+      </a>
+      <div class="nav-label">ОБУЧЕНИЕ</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
+        <button class="nav-item" data-page="grammar"><span class="nav-icon">文</span>Грамматика</button>
+        <button class="nav-item" data-page="vocabulary"><span class="nav-icon">Aa</span>Словарь</button>
+        <button class="nav-item" data-page="flashcards"><span class="nav-icon">▣</span>Карточки</button>
+        <button class="nav-item" data-page="sts"><span class="nav-icon">🎯</span>Подготовка к STS</button>
+        <button class="nav-item" data-page="quiz"><span class="nav-icon">✳</span>Тесты</button><button class="nav-item" data-page="reading"><span class="nav-icon">▤</span>Reading</button>
+        <button class="nav-item" data-page="ai-tutor"><span class="nav-icon">✦</span>ИИ-репетитор</button>
+        <button class="nav-item" data-page="progress"><span class="nav-icon">↗</span>Мой прогресс</button>
+        <button class="nav-item" data-page="leaderboard"><span class="nav-icon">🏆</span>Лидерборд</button>
+        <button class="nav-item hidden" id="adminNav" data-page="admin"><span class="nav-icon">⚙</span>Админ-панель</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="streak-card"><span class="flame">✦</span><div><strong id="streakCount">1 день</strong><small>Твой учебный ритм</small></div></div>
+        <div class="sidebar-note">Küçük adımlar, büyük sonuçlar.<br><span>Маленькие шаги — большие результаты.</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+        <div class="breadcrumb"><button id="globalBack" class="btn btn-secondary back-global">← Назад</button> <button type="button" id="studyRoomHome" class="breadcrumb-link">Моя учебная комната</button> <span>/</span> <button type="button" id="pageLabel" class="breadcrumb-current">Главная</button></div>
+        <div class="topbar-right"><div class="level-menu-wrap"><button type="button" class="level-pill" id="levelMenuToggle" aria-expanded="false"><span class="status-dot"></span> <span id="headerLevel">Уровень A1</span> <span class="level-caret">⌄</span></button><div class="level-dropdown hidden" id="levelDropdown"><strong>Твой уровень</strong><p id="levelDropdownName">A1 · Начинающий</p><div class="level-xp-line"><span>Опыт (XP)</span><strong id="levelDropdownXP">0 XP</strong></div><div class="level-mini-track"><span id="levelDropdownTrack"></span></div><small id="levelDropdownHint">Завершай уроки и проходи тесты, чтобы получать опыт.</small><div class="level-dropdown-stats"><span>📚 Слова <strong id="levelDropdownWords">0</strong></span><span>✓ Уроки <strong id="levelDropdownLessons">0</strong></span><span>🔥 Серия <strong id="levelDropdownStreak">0 дн.</strong></span></div><button type="button" id="levelViewProgress" class="level-progress-button">Подробный прогресс →</button></div></div><div class="profile-menu-wrap"><button class="avatar" id="profileMenuToggle" type="button" aria-label="Открыть меню профиля" aria-expanded="false" title="Твой профиль">TR</button><div class="profile-dropdown hidden" id="profileDropdown" role="menu"><div class="profile-dropdown-head"><strong id="profileMenuName">Мой профиль</strong><small id="profileMenuEmail">Аккаунт Supabase</small></div><button type="button" id="profileViewBtn" role="menuitem">👤 Мой прогресс</button><button type="button" id="profileLogoutBtn" role="menuitem" class="profile-logout">↪ Выйти из аккаунта</button></div></div></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-row">
+          <div><p class="eyebrow">ПОНЕДЕЛЬНИК — НОВЫЙ СТАРТ</p><h1>Merhaba! <span>Привет!</span> 👋</h1><p class="muted intro">Каждый день немного турецкого — и скоро ты заговоришь увереннее.</p></div>
+          <div class="date-chip"><span class="date-icon">◷</span><div><small>ТВОЯ ЦЕЛЬ</small><strong>15 минут в день</strong></div></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-content"><span class="tag">ТВОЙ ПУТЬ · A1 → B1</span><h2>Türkçe öğrenmeye<br>hazır mısın?</h2><p>Готов начать изучать турецкий?</p><button class="btn btn-primary" data-go="grammar">Продолжить обучение <span>→</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="turkey-disc"><span>TR</span></div><div class="float-word word-one">Merhaba!</div><div class="float-word word-two">Teşekkürler</div><div class="spark spark-one">✦</div><div class="spark spark-two">✧</div></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">ТВОЯ СТАТИСТИКА</p><h2>Продвигаешься отлично</h2></div><button class="text-button" data-go="progress">Подробнее <span>→</span></button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">▤</span><span class="tiny-trend">+ на этой неделе</span></div><strong class="stat-number" id="learnedWords">0</strong><span class="stat-label">Выучено слов</span><div class="mini-track"><span id="wordTrack"></span></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon mint">✓</span><span class="tiny-trend">Продолжай!</span></div><strong class="stat-number" id="completedLessons">0</strong><span class="stat-label">Уроков завершено</span><div class="mini-track"><span id="lessonTrack"></span></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon orange">✳</span><span class="tiny-trend">Новый навык</span></div><strong class="stat-number" id="quizScore">—</strong><span class="stat-label">Последний результат</span><div class="mini-track"><span id="quizTrack"></span></div></article>
+        </div>
+        <div class="daily-missions panel-block">
+          <div class="section-heading"><div><p class="eyebrow">МАЛЕНЬКИЕ ШАГИ К БОЛЬШОЙ ЦЕЛИ</p><h2>Задания на сегодня</h2></div><span class="tag" id="dailyGoalLabel">ЦЕЛЬ · 15 МИН</span></div>
+          <div class="mission-list">
+            <div class="mission-row"><span class="mission-icon purple">Aa</span><div class="mission-copy"><strong>Выучи 5 новых слов</strong><small>Пополняй словарный запас каждый день</small></div><span class="mission-progress" id="missionWords">0 / 5</span></div>
+            <div class="mission-row"><span class="mission-icon mint">✓</span><div class="mission-copy"><strong>Заверши один урок</strong><small>Даже 5 минут — это прогресс</small></div><span class="mission-progress" id="missionLessons">0 / 1</span></div>
+            <div class="mission-row"><span class="mission-icon orange">✳</span><div class="mission-copy"><strong>Проверь себя в карточках</strong><small>Повтори слова и попробуй вспомнить перевод</small></div><button class="mission-action" data-go="flashcards">Начать →</button></div>
+          </div>
+        </div>
+        <div class="section-heading next-heading"><div><p class="eyebrow">ПРОДОЛЖАЕМ?</p><h2>Твой следующий шаг</h2></div></div>
+        <div class="learning-grid">
+          <article class="learning-card grammar-card"><div class="lesson-symbol">A<span>→</span>Я</div><span class="card-kicker">УРОК 01 · ОСНОВЫ</span><h3>Знакомство с турецким</h3><p>Приветствия, личные местоимения и первые фразы.</p><button class="card-link" data-go="grammar">Открыть урок <span>→</span></button></article>
+          <article class="learning-card vocab-card"><div class="lesson-symbol">Aa</div><span class="card-kicker">СЛОВАРЬ A1</span><h3>Самые нужные слова</h3><p>Начни собирать свой личный словарь.</p><button class="card-link" data-go="vocabulary">Учить слова <span>→</span></button></article>
+          <article class="learning-card quiz-card"><div class="lesson-symbol">✳</div><span class="card-kicker">ПРОВЕРЬ СЕБЯ</span><h3>Мини-тест A1</h3><p>Закрепи новые знания на практике.</p><button class="card-link" data-go="quiz">Начать тест <span>→</span></button></article>
+        </div>
+        <footer class="page-footer">Yavaş yavaş, ama emin adımlarla. <span>Медленно, но уверенно.</span></footer>
+      </section>
+
+      <section class="page" id="page-grammar">
+        <div class="page-intro"><p class="eyebrow">УЧЕБНЫЙ ПУТЬ · A1—B2</p><h1>Турецкая грамматика</h1><p class="muted">Правила простым языком, примеры с переводом и практика после каждого урока.</p></div>
+        <div class="filter-row" id="grammarFilters"><button class="filter-chip selected" data-level="Все">Все уроки</button><button class="filter-chip" data-level="A1">A1 · Начальный</button><button class="filter-chip" data-level="A2">A2 · Базовый</button><button class="filter-chip" data-level="B1">B1 · Средний</button><button class="filter-chip" data-level="B2">B2 · Выше среднего</button></div>
+        <div id="grammarList" class="grammar-list"></div>
+        <div class="lesson-detail hidden" id="lessonDetail"></div>
+      </section>
+
+      <section class="page" id="page-vocabulary">
+        <div class="page-intro"><p class="eyebrow">KELİME DEFTERİ · СЛОВАРЬ</p><h1>Слова на каждый день</h1><p class="muted">Запоминай полезные слова и отмечай те, которые уже знаешь.</p></div>
+        <div class="vocab-toolbar"><div class="search-wrap"><span>⌕</span><input id="vocabSearch" type="search" placeholder="Найти слово или перевод..." aria-label="Поиск слов"></div><select id="vocabCategory" aria-label="Категория"><option value="Все">Все категории</option><option value="Приветствия">Приветствия</option><option value="Люди">Люди</option><option value="Повседневное">Повседневное</option><option value="Еда">Еда</option><option value="Глаголы">Глаголы</option><option value="Учёба">Учёба</option><option value="Время">Время</option><option value="Город">Город</option><option value="Транспорт">Транспорт</option><option value="Дом">Дом</option><option value="Прилагательные">Прилагательные</option><option value="Погода">Погода</option><option value="Животные">Животные</option><option value="Дни недели">Дни недели</option><option value="Месяцы">Месяцы</option><option value="Страны">Страны</option><option value="Вопросы">Вопросы</option><option value="Связки">Связки</option></select></div>
+        <div class="vocab-summary"><span><strong id="vocabKnown">0</strong> из <strong id="vocabTotal">0</strong> слов выучено</span><div class="summary-track"><span id="vocabProgress"></span></div></div>
+        <div id="vocabGrid" class="vocab-grid"></div>
+      </section>
+
+      <section class="page" id="page-flashcards">
+        <div class="page-intro"><p class="eyebrow">AKILLI TEKRAR · УМНОЕ ПОВТОРЕНИЕ</p><h1>Карточки для запоминания</h1><p class="muted">Сначала вспомни перевод самостоятельно, затем открой ответ. Так слова запоминаются лучше.</p></div>
+        <div class="flash-category-bar">
+          <label for="flashCategory">Набор карточек</label>
+          <select id="flashCategory">
+            <option value="Все">Все карточки</option><option value="Приветствия">Приветствия</option><option value="Животные">Животные</option><option value="Дни недели">Дни недели</option><option value="Месяцы">Месяцы</option><option value="Страны">Страны</option><option value="Погода">Погода</option><option value="Еда">Еда</option><option value="Люди">Люди</option><option value="Глаголы">Глаголы</option><option value="Время">Время</option><option value="Город">Город</option><option value="Транспорт">Транспорт</option><option value="Дом">Дом</option><option value="Прилагательные">Прилагательные</option>
+          </select>
+          <span id="flashCategoryCount">Все слова</span>
+        </div>
+        <div class="flash-mode-chooser" id="flashModeChooser">
+          <button class="flash-mode-card" id="chooseFlashStudy"><span class="flash-mode-icon">📖</span><strong>Выучить карточки</strong><p>Слова открываются по одному. Сначала турецкое слово, затем перевод, пример и озвучивание.</p></button>
+          <button class="flash-mode-card" id="chooseFlashTest"><span class="flash-mode-icon">🧠</span><strong>Проверить себя</strong><p>Увидь русский перевод и напиши турецкое слово по памяти. В конце получишь результат.</p></button>
+        </div>
+        <div class="flashcard-shell hidden" id="flashStudyPanel">
+          <div class="flashcard-top"><span class="tag">РЕЖИМ ИЗУЧЕНИЯ</span><span id="flashcardCounter">Карточка 1</span></div>
+          <button class="flashcard" id="flashcard" aria-label="Показать перевод"><span class="flashcard-label" id="flashcardLabel">ТУРЕЦКОЕ СЛОВО</span><strong id="flashcardWord">Merhaba</strong><span class="flashcard-hint" id="flashcardHint">Нажми, чтобы увидеть перевод</span><span class="flashcard-example hidden" id="flashcardExample"></span></button>
+          <div class="flashcard-controls"><button class="btn btn-secondary" id="flashcardPrev">← Назад</button><button class="btn btn-secondary" id="flashcardSpeak">🔊 Слушать</button><button class="btn btn-primary" id="flashcardNext">Дальше →</button></div>
+          <div class="flashcard-bottom"><button class="text-button" id="backFlashModes">← Выбрать режим</button><span>Слова меняются по одному; перевод и пример доступны на карточке</span><button class="text-button" data-go="vocabulary">Открыть весь словарь →</button></div>
+        </div>
+        <div class="flash-self-test hidden" id="flashSelfTest"><div class="flashcard-top"><span class="tag">ПРОВЕРЬ СЕБЯ</span><span id="selfTestCounter">Вопрос 1</span></div><h2>Как это будет по-турецки?</h2><div class="self-test-word" id="selfTestPrompt">Привет</div><input class="self-test-input" id="selfTestInput" autocomplete="off" placeholder="Напиши турецкое слово…" aria-label="Введите турецкое слово"><p class="muted keyboard-hint">⌨️ Нажми <kbd>Enter</kbd>, чтобы проверить ответ. Нажми <kbd>Enter</kbd> ещё раз, чтобы перейти дальше.</p><div id="selfTestFeedback" aria-live="polite"></div><div class="flashcard-controls"><button class="btn btn-secondary" id="backSelfTest">← Выбрать режим</button><button class="btn btn-secondary" id="selfTestCheck">Проверить</button><button class="btn btn-primary" id="selfTestNext">Дальше →</button></div></div>
+        <div class="tip-card"><span class="tip-star">✦</span><div><strong>Совет по запоминанию</strong><p>Произнеси турецкое слово вслух, попробуй вспомнить значение и только потом открывай ответ. Повторяй трудные слова несколько раз.</p></div></div>
+      </section>
+
+      <section class="page" id="page-sts">
+        <div class="page-intro"><p class="eyebrow">STS · KELİME ANTRENMANI</p><h1>Подготовка к STS</h1><p class="muted">Тренажёр слов для подготовки к STS. Для каждого слова тренируются оба направления: турецкий → русский и русский → турецкий.</p></div>
+        <div class="sts-hero"><div><span class="tag">ТВОЙ СЛОВАРНЫЙ ТРЕНАЖЁР</span><h2>STS Vocabulary — шаг за шагом</h2><p>Сначала повтори карточки, затем проверь себя в мини-играх. Ошибки не страшны: сложные слова будут встречаться чаще.</p></div><div class="sts-hero-count"><strong id="stsLearnedCount">0</strong><span>из словаря освоено</span></div></div>
+        <div class="sts-progress"><div><span>Прогресс набора</span><strong id="stsProgressLabel">0%</strong></div><div class="summary-track"><span id="stsProgressBar"></span></div></div>
+        <div class="sts-section-head"><div><p class="eyebrow">ШАГ 1 · ИНТЕРВАЛЬНОЕ ПОВТОРЕНИЕ</p><h2>Тренировка карточек</h2></div><span class="tag">СЛОВА ИЗ ТВОЕЙ КОЛОДЫ · 2 НАПРАВЛЕНИЯ</span></div>
+        <div class="sts-day-picker" id="ankiDayPicker"><p class="muted">Выбери день для изучения слов. Игры ниже будут использовать тот же набор:</p><div class="sts-day-buttons"><button class="sts-day-button" data-sts-day="0">День 1</button><button class="sts-day-button" data-sts-day="1">День 2</button><button class="sts-day-button" data-sts-day="2">День 3</button><button class="sts-day-button" data-sts-day="3">День 4</button></div><small id="ankiDayDescription">Выбранный день обучения</small></div>
+        <div class="anki-stats"><div><strong id="ankiDueCount">0</strong><span>К повторению</span></div><div><strong id="ankiNewCount">0</strong><span>Новые</span></div><div><strong id="ankiLearnedCount">0</strong><span>Освоено</span></div><div><strong id="ankiStreakCount">0</strong><span>Сегодня</span></div></div>
+        <div class="sts-flash-area anki-area"><div class="sts-flash-top"><span id="ankiStageLabel">Этап 1 из 2 · Турецкий → Русский</span><span id="ankiCardCounter">Готово к началу</span></div><div class="anki-session-track"><span id="ankiSessionBar"></span></div><button class="sts-word-card" id="ankiCard" type="button"><span class="sts-card-hint" id="ankiDirection">ТУРЕЦКОЕ СЛОВО</span><strong id="ankiFront">Нажми «Начать повторение»</strong><span class="sts-card-translation" id="ankiBack"></span><span class="sts-card-example" id="ankiExample"></span></button><div class="anki-card-tools"><button class="btn btn-secondary" id="ankiSpeak" disabled>🔊 Слушать</button><button class="btn btn-secondary" id="ankiStart">Начать повторение</button><button class="btn btn-secondary" id="ankiMore" type="button">Ещё 50 слов</button></div><div class="anki-rating hidden" id="ankiRatings"><p>Насколько хорошо вспомнил(а)?</p><div class="anki-rating-buttons"><button data-anki-rate="again"><strong>Снова</strong><small id="ankiAgainTime">1 мин</small></button><button data-anki-rate="hard"><strong>Трудно</strong><small id="ankiHardTime">1 день</small></button><button data-anki-rate="good"><strong>Хорошо</strong><small id="ankiGoodTime">3 дня</small></button><button data-anki-rate="easy"><strong>Легко</strong><small id="ankiEasyTime">7 дней</small></button></div></div><div class="anki-session-footer"><span id="ankiSessionMessage">Карточки идут сначала с турецкого на русский, затем в обратную сторону.</span><button class="text-button" id="ankiRestart" type="button">Сбросить прогресс</button></div></div>
+        <div class="sts-hotkeys" aria-label="Горячие клавиши"><strong>Горячие клавиши</strong><span><kbd>Space</kbd> показать ответ</span><span><kbd>1</kbd> снова</span><span><kbd>2</kbd> трудно</span><span><kbd>3</kbd> хорошо</span><span><kbd>4</kbd> легко</span><span><kbd>S</kbd> слушать</span></div>
+        <div class="sts-section-head"><div><p class="eyebrow">ШАГ 2</p><h2>Игры для запоминания</h2></div><span class="tag">ИГРАЙ И УЧИСЬ</span></div>
+        <div class="sts-day-picker" id="stsDayPicker"><p class="muted">Выбран тот же день, что и в обучении. При желании переключи день здесь:</p><div class="sts-day-buttons"><button class="sts-day-button selected" data-sts-day="0">День 1</button><button class="sts-day-button" data-sts-day="1">День 2</button><button class="sts-day-button" data-sts-day="2">День 3</button><button class="sts-day-button" data-sts-day="3">День 4</button></div><small id="stsDayDescription">Слова первой части словаря</small></div>
+        <div class="sts-game-choices"><button class="sts-game-choice selected" data-sts-mode="meaning"><span>🧠</span><strong>Угадай перевод</strong><small>Выбери правильное значение турецкого слова</small></button><button class="sts-game-choice" data-sts-mode="spelling"><span>🔤</span><strong>Собери слово</strong><small>Восстанови турецкое слово по русскому переводу</small></button><button class="sts-game-choice" data-sts-mode="pairs"><span>🧩</span><strong>Найди пару</strong><small>Соедини турецкие слова с русскими переводами</small></button></div>
+        <div class="sts-game panel-block" id="stsGame"><div class="sts-game-top"><span class="tag" id="stsGameModeLabel">УГАДАЙ ПЕРЕВОД</span><span id="stsGameCounter">Вопрос 1 из 10</span></div><div class="sts-game-prompt-label" id="stsGamePromptLabel">Что означает это слово?</div><h2 class="sts-game-prompt" id="stsGamePrompt">Alışveriş</h2><div class="sts-game-options" id="stsGameOptions"></div><div class="sts-game-feedback" id="stsGameFeedback" aria-live="polite"></div><div class="sts-game-footer"><span id="stsGameScore">Верно: 0</span><button class="btn btn-primary" id="stsGameNext" disabled>Следующий вопрос →</button></div></div>
+        <div class="sts-section-head"><div><p class="eyebrow">ШАГ 3 · СЛУШАЙ И ЗАПОМИНАЙ</p><h2>Видеообучение</h2></div><span class="tag">4 ДНЯ · ТЕ ЖЕ СЛОВА</span></div>
+        <div class="sts-video-panel panel-block"><p class="muted">Автоматический урок: турецкое слово → русский перевод → пример на турецком → перевод примера. После четырёх этапов автоматически начинается следующее слово. В подборке есть лексика B1, B2 и C1.</p><div class="sts-video-days"><button class="sts-day-button selected" data-video-day="0">День 1</button><button class="sts-day-button" data-video-day="1">День 2</button><button class="sts-day-button" data-video-day="2">День 3</button><button class="sts-day-button" data-video-day="3">День 4</button></div><div class="sts-video-screen"><span class="tag" id="stsVideoCounter">ДЕНЬ 1 · СЛОВО 1</span><span class="tag" id="stsVideoPhase">1 · ТУРЕЦКОЕ СЛОВО</span><h2 id="stsVideoTurkish">Merhaba</h2><p id="stsVideoRussian">Привет</p><div class="sts-video-example"><strong id="stsVideoSentenceTr">Merhaba, nasılsın?</strong><span id="stsVideoSentenceRu">Привет, как дела?</span></div><small id="stsVideoHint">Нажми «Воспроизвести урок»: слово, перевод, пример и перевод примера будут озвучены.</small></div><div class="sts-video-controls"><button class="btn btn-secondary" id="stsVideoPrev">← Предыдущее слово</button><button class="btn btn-secondary" id="stsVideoSpeak">🔊 Озвучить этап</button><button class="btn btn-primary" id="stsVideoPlay">▶ Воспроизвести урок</button><button class="btn btn-secondary" id="stsVideoNext">Следующее слово →</button></div></div>
+        <div class="sts-section-head"><div><p class="eyebrow">ТВОЯ ПАМЯТЬ</p><h2>Слова, которые стоит повторить</h2></div></div><div class="sts-review-list" id="stsReviewList"><p class="muted">Пока все слова новые. Начни игру — здесь появятся слова, которые стоит повторить.</p></div>
+      </section>
+
+      <section class="page" id="page-quiz">
+        <div class="page-intro"><p class="eyebrow">KENDİNİ DENE · ПРАКТИКА</p><h1>Проверь свои знания</h1><p class="muted">Короткие тесты помогут закрепить грамматику и новые слова.</p></div>
+        <div class="exam-grid">
+          <article class="exam-card"><span class="tag">ПОСЛЕ КАЖДОЙ ТЕМЫ</span><h2>Мини-тест урока</h2><p>Внутри каждого урока есть упражнения, карточки новых слов и короткая проверка.</p><button class="btn btn-secondary" data-go="grammar">Выбрать тему →</button></article>
+          <article class="exam-card"><span class="tag">КОНТРОЛЬ ЗА МЕСЯЦ</span><h2>Месячный тест</h2><p>30 вопросов по словам, грамматике и употреблению фраз. Проверь, что запомнилось за месяц.</p><button class="btn btn-primary" id="startMonthlyQuiz">Начать тест →</button><button class="btn btn-secondary" id="startMonthlySentences" style="margin-top:10px">Составление предложений →</button></article>
+          <article class="exam-card"><span class="tag">ФИНАЛЬНАЯ ПРОВЕРКА</span><h2>Общий тест A1</h2><p>Полная проверка курса: 28 вопросов и объяснения ответов.</p><button class="btn btn-primary" id="startFinalQuiz">Начать финальный тест →</button><button class="btn btn-secondary" id="startFinalSentences" style="margin-top:10px">Финальный тест предложений →</button></article>
+        </div>
+        <div class="quiz-layout"><div class="quiz-side-card"><div class="quiz-big-icon">✳</div><span class="tag">УРОВЕНЬ A1</span><h2>Основы турецкого</h2><p>Приветствия, местоимения, простые фразы и базовая грамматика.</p><div class="quiz-meta"><span>◷ 3–5 минут</span><span>✦ 28 вопросов</span></div><button class="btn btn-primary full" id="startQuiz">Начать тест <span>→</span></button></div><div class="quiz-info-card"><h3>Что тебя ждёт</h3><div class="quiz-info-row"><span class="info-icon purple">Aa</span><div><strong>Слова и выражения</strong><small>Проверь, помнишь ли ты базовую лексику.</small></div></div><div class="quiz-info-row"><span class="info-icon mint">文</span><div><strong>Грамматика</strong><small>Выбери правильную форму в предложении.</small></div></div><div class="quiz-info-row"><span class="info-icon orange">✓</span><div><strong>Объяснение ответа</strong><small>После ответа увидишь правило и разбор.</small></div></div></div></div>
+        <div id="quizPlay" class="quiz-play hidden"></div>
+        <div class="quiz-history"><div class="section-heading"><div><p class="eyebrow">ТВОИ ПОПЫТКИ</p><h2>История результатов</h2></div></div><div id="quizHistory"></div></div>
+      </section>
+
+
+      <section class="page" id="page-reading">
+        <div class="page-intro"><p class="eyebrow">OKUMA · READING</p><h1>Чтение на турецком</h1><p class="muted">Прочитай текст внимательно и ответь на вопросы по содержанию. Уровень и сложность постепенно растут.</p></div>
+        <div class="reading-level-tabs" id="readingLevels"><button class="filter-chip selected" data-reading-level="A1">A1 · Начальный</button><button class="filter-chip" data-reading-level="A2">A2 · Базовый</button><button class="filter-chip" data-reading-level="B1">B1 · Средний</button></div>
+        <div id="readingList" class="reading-list"></div>
+      </section>
+
+      <section class="page" id="page-ai-tutor">
+        <div class="page-intro"><p class="eyebrow">KİŞİSEL TÜRKÇE ÖĞRETMENİN · ИИ-РЕПЕТИТОР</p><h1>Поговорим по-турецки ✦</h1><p class="muted">Один AI-репетитор для всех уровней. Сначала выбери уровень — он будет подстраивать лексику, грамматику и сложность диалога.</p></div>
+        <div class="ai-tutor-layout">
+          <div class="ai-tutor-setup panel-block" id="aiTutorSetup">
+            <span class="ai-tutor-orb">✦</span><h2>С какого уровня начнём?</h2><p class="muted">Не переживай, если не уверен. Можно поменять уровень в любой момент.</p>
+            <div class="ai-level-options" role="group" aria-label="Выбери уровень турецкого">
+              <button type="button" class="ai-level-option selected" data-ai-level="A1"><strong>A1</strong><span>Начинающий</span></button>
+              <button type="button" class="ai-level-option" data-ai-level="A2"><strong>A2</strong><span>Базовый</span></button>
+              <button type="button" class="ai-level-option" data-ai-level="B1"><strong>B1</strong><span>Средний</span></button>
+              <button type="button" class="ai-level-option" data-ai-level="B2"><strong>B2</strong><span>Выше среднего</span></button>
+              <button type="button" class="ai-level-option" data-ai-level="C1"><strong>C1</strong><span>Продвинутый</span></button>
+              <button type="button" class="ai-level-option" data-ai-level="C2"><strong>C2</strong><span>Свободное владение</span></button>
+            </div>
+            <button type="button" id="aiStartChat" class="btn btn-primary full">Начать разговор →</button>
+          </div>
+          <div class="ai-chat panel-block hidden" id="aiChatPanel">
+            <div class="ai-chat-header"><div class="ai-avatar">✦</div><div><h2>AI Türkçe Öğretmeni</h2><p class="muted" id="aiChatLevelLabel">Уровень A1 · Начинающий</p></div><button type="button" class="btn btn-secondary ai-change-level" id="aiChangeLevel">Изменить уровень</button></div>
+            <div class="ai-chat-messages" id="aiChatMessages" aria-live="polite" aria-label="Сообщения с репетитором"></div>
+            <div class="ai-quick-prompts" id="aiQuickPrompts"><button type="button" data-ai-prompt="Давай познакомимся.">Знакомство</button><button type="button" data-ai-prompt="Помоги мне практиковать повседневный турецкий.">Повседневный разговор</button><button type="button" data-ai-prompt="Объясни мне одну полезную грамматическую тему.">Грамматика</button></div>
+            <form id="aiChatForm" class="ai-chat-form"><textarea id="aiChatInput" rows="2" maxlength="2000" placeholder="Напиши сообщение на турецком или русском…" aria-label="Твоё сообщение" required></textarea><button type="submit" class="btn btn-primary" id="aiSendButton">Отправить ↑</button></form>
+            <p class="ai-chat-note">AI может ошибаться. Не отправляй пароли, платёжные данные или другую личную информацию.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-progress">
+        <div class="page-intro"><p class="eyebrow">ADIM ADIM · ШАГ ЗА ШАГОМ</p><h1>Твой прогресс</h1><p class="muted">Каждое выученное слово приближает тебя к свободному общению.</p></div>
+        <div class="progress-overview"><div class="progress-main-card"><span class="tag">ТВОЙ УРОВЕНЬ</span><div class="level-display">A1</div><h2>Başlangıç · Начинающий</h2><p>Начни с основ и постепенно двигайся к уровню B1.</p><div class="level-progress-label"><span>Путь к A2</span><strong id="levelPercent">0%</strong></div><div class="level-track"><span id="levelTrack"></span></div></div><div class="progress-side-card"><span class="stat-icon purple">▤</span><strong id="progressWords">0</strong><span>выученных слов</span><hr><span class="stat-icon mint">✓</span><strong id="progressLessons">0</strong><span>завершённых уроков</span><hr><span class="stat-icon orange">⚡</span><strong id="progressXP">0 XP</strong><span>заработано опыта</span></div></div>
+        <div class="section-heading"><div><p class="eyebrow">ПЛАН ОБУЧЕНИЯ</p><h2>Твой маршрут A1 → B1</h2></div></div>
+        <div class="roadmap">
+          <div class="roadmap-item current"><div class="roadmap-dot">01</div><div><span class="tag">ТЕКУЩИЙ УРОВЕНЬ</span><h3>A1 · Начальный</h3><p>Алфавит, знакомство, простые предложения, настоящее время.</p></div><span class="roadmap-status">В процессе</span></div>
+          <div class="roadmap-item"><div class="roadmap-dot">02</div><div><span class="tag muted-tag">СЛЕДУЮЩИЙ ЭТАП</span><h3>A2 · Базовый</h3><p>Прошедшее и будущее время, падежи, повседневные диалоги.</p></div><span class="roadmap-status locked">Впереди</span></div>
+          <div class="roadmap-item"><div class="roadmap-dot">03</div><div><span class="tag muted-tag">ЦЕЛЬ</span><h3>B1 · Средний</h3><p>Более сложные фразы, выражение мнения и разговорные ситуации.</p></div><span class="roadmap-status locked">Впереди</span></div>
+        </div>
+        <div class="section-heading achievements-heading"><div><p class="eyebrow">ТВОИ ДОСТИЖЕНИЯ</p><h2>Значки и награды</h2></div></div>
+        <div class="achievement-grid" id="achievementGrid"></div>
+        <button class="btn btn-secondary" id="resetProgress">Сбросить мой прогресс</button>
+      </section>
+      <section class="page" id="page-leaderboard"><div class="page-intro"><p class="eyebrow">УЧИСЬ ВМЕСТЕ</p><h1>Таблица лидеров 🏆</h1><p class="muted">Сравнивай учебную активность. В этой офлайн-версии рейтинг собирается только из аккаунтов на этом устройстве и в этом браузере.</p></div><div class="panel-block"><div class="section-heading"><h2>Рейтинг учеников</h2><button class="btn btn-secondary" data-go="home">← На главную</button></div><div id="leaderboardTable"></div></div></section>
+      <section class="page" id="page-admin"><div class="page-intro"><p class="eyebrow">УПРАВЛЕНИЕ САЙТОМ</p><h1>Админ-панель ⚙</h1><p class="muted">Список профилей, созданных в базе данных. Доступ проверяется Supabase; пароли здесь не показываются.</p></div><div class="panel-block"><div class="section-heading"><h2>Ученики</h2><button class="btn btn-secondary" id="refreshAdmin">Обновить</button></div><p class="muted" id="adminStatus">Проверяем права доступа…</p><div id="adminUsersTable"></div></div><div class="panel-block"><h2>Что пока не отображается</h2><p class="muted">Email из Auth и учебная статистика не выводятся этой панелью. Чтобы показывать учебный прогресс всех учеников, нужно отдельно сохранять результаты в таблицы Supabase и настроить безопасный серверный доступ.</p></div></section>
+    </main>
+  </div>
+  <div id="authGate" class="auth-gate"><div class="auth-card"><div class="brand-mark auth-mark">TR</div><p class="eyebrow">TÜRKÇE · A1</p><h1>Добро пожаловать!</h1><p class="muted">Войди или создай профиль, чтобы отслеживать обучение.</p><div class="auth-tabs"><button id="loginTab" class="btn btn-primary">Вход</button><button id="registerTab" class="btn btn-secondary">Регистрация</button></div><form id="authForm"><label for="authEmail">Email</label><input id="authEmail" type="email" required maxlength="254" autocomplete="email" placeholder="name@example.com"><div id="usernameWrap" class="hidden"><label for="authUsername">Имя пользователя</label><input id="authUsername" minlength="2" maxlength="24" autocomplete="username" placeholder="Например, Ali"></div><label for="authPassword">Пароль</label><input id="authPassword" required minlength="6" type="password" autocomplete="current-password" placeholder="Минимум 6 символов"><div id="confirmWrap" class="hidden"><label for="authConfirm">Повтори пароль</label><input id="authConfirm" type="password" minlength="6" autocomplete="new-password" placeholder="Пароль ещё раз"></div><p id="authMessage" class="auth-message" role="status"></p><button class="btn btn-primary full" type="submit" id="authSubmit">Войти →</button></form><small class="muted">Аккаунты защищены Supabase Auth. При регистрации может потребоваться подтверждение email.</small></div></div>
+
+  <div class="level-onboarding hidden" id="levelOnboarding" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="level-onboarding-card">
+      <span class="tag">ПЕРСОНАЛИЗАЦИЯ</span><h2 id="onboardingTitle">Какой у тебя уровень турецкого?</h2>
+      <p class="muted">Выбери уровень, который лучше всего описывает твои знания. Мы сохраним выбор и подскажем, с чего начать.</p>
+      <div class="level-choice-grid">
+        <label><input type="radio" name="initialLevel" value="A1" checked><span><strong>A1</strong><small>Начинаю с нуля</small></span></label>
+        <label><input type="radio" name="initialLevel" value="A2"><span><strong>A2</strong><small>Знаю основы</small></span></label>
+        <label><input type="radio" name="initialLevel" value="B1"><span><strong>B1</strong><small>Могу общаться на знакомые темы</small></span></label>
+        <label><input type="radio" name="initialLevel" value="B2"><span><strong>B2</strong><small>Общаюсь достаточно уверенно</small></span></label>
+        <label><input type="radio" name="initialLevel" value="C1"><span><strong>C1</strong><small>Продвинутый уровень</small></span></label>
+        <label><input type="radio" name="initialLevel" value="C2"><span><strong>C2</strong><small>Почти свободно владею</small></span></label>
+      </div>
+      <p class="onboarding-note">Это не экзамен: уровень можно изменить позже в настройках профиля.</p>
+      <button class="btn btn-primary full" id="saveInitialLevel">Начать обучение →</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase.js"></script>
+  <script src="grammar-guide.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
